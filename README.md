@@ -1,43 +1,60 @@
-# 🥬 FreshBox — Fresh Produce E-Commerce Web App
+# 🍽️ Chefo’s Recipes
 
-<p align="left">
-  <a href="https://freshbox-bg.netlify.app">
-    <img src="https://img.shields.io/badge/Live%20Demo-Open%20App-brightgreen?style=for-the-badge&logo=netlify" alt="Live Demo"/>
-  </a>
-  <a href="https://github.com/s-badev/FreshBox">
-    <img src="https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github" alt="GitHub Repository"/>
-  </a>
-</p>
+![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Expo](https://img.shields.io/badge/Expo-51-000020?logo=expo)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql)
+![Drizzle ORM](https://img.shields.io/badge/Drizzle-ORM-C5F74F)
+![Neon](https://img.shields.io/badge/Neon-PostgreSQL-00E599)
+![Status](https://img.shields.io/badge/Status-Capstone%20Project-orange)
 
-<p align="left">
-  <img src="https://img.shields.io/badge/JavaScript-ES6+-yellow?logo=javascript" />
-  <img src="https://img.shields.io/badge/HTML-5-orange?logo=html5" />
-  <img src="https://img.shields.io/badge/CSS-3-blue?logo=css3" />
-  <img src="https://img.shields.io/badge/Bootstrap-5-purple?logo=bootstrap" />
-  <img src="https://img.shields.io/badge/Vite-Build%20Tool-646CFF?logo=vite" />
-  <img src="https://img.shields.io/badge/Supabase-Backend-3ECF8E?logo=supabase" />
-  <img src="https://img.shields.io/badge/PostgreSQL-Database-336791?logo=postgresql" />
-  <img src="https://img.shields.io/badge/Netlify-Deployed-00C7B7?logo=netlify" />
-  <img src="https://img.shields.io/badge/Status-Portfolio%20Project-success" />
-</p>
+**Chefo’s Recipes** is a full-stack, multi-platform recipe catalog application developed as a SoftUni capstone project.
 
-FreshBox is a multi-page fresh produce e-commerce web application built with **Vanilla JavaScript**, **Bootstrap 5**, **Supabase**, and **Vite**.
+The project combines a **Next.js web app**, **API routes**, **Server Actions**, **Neon PostgreSQL**, **Drizzle ORM**, **role-based demo authentication**, **protected admin features**, and an **Expo mobile foundation**.
 
-The app includes product browsing, category filtering, shopping cart functionality, checkout flow, user authentication, order history, and an admin-oriented product/order management panel.
+The product interface is intentionally Bulgarian-first, focused on Bulgarian and home-style cooking, while the documentation is written in English for GitHub, portfolio review, and technical evaluation.
 
 ---
 
 ## ✨ Highlights
 
-- 🛒 Product catalog with search and category filtering
-- 🧺 Shopping cart with persistent state
-- 🔐 Supabase authentication
-- 🗄️ PostgreSQL-backed order and product data
-- 🛡️ Row Level Security concepts
-- 🧑‍💼 Role-based admin access
-- 📦 Supabase Storage integration
-- ⚡ Vite-powered development workflow
-- 🚀 Deployed on Netlify
+- 🍲 Recipe catalog with Bulgarian/home-style meals
+- 🔎 Catalog browsing with pagination and recipe details
+- 🔐 Demo authentication with User and Admin roles
+- 👤 Personalized user greeting after login
+- 🛡️ Role-based navigation and protected admin access
+- 🧑‍🍳 Admin panel with add/edit/delete recipe actions
+- 🗄️ Neon PostgreSQL database with Drizzle ORM
+- 🌱 Deterministic seed logic with **10,000 recipes**
+- 📱 Expo React Native mobile foundation
+- 🧱 Monorepo structure with shared database package
+
+  ---
+
+  ---
+
+## 🌐 Live Demo
+
+| Platform | URL |
+|---|---|
+| Web App | Coming soon |
+| Expo Web / Mobile Preview | Coming soon |
+
+---
+
+## 🔑 Sample Credentials
+
+The following demo accounts are available for testing. No registration is required for reviewer testing.
+
+| Role | Email | Password | What you'll see |
+|---|---|---|---|
+| User | `user@chefos-recipes.bg` | `user12345` | Catalog, recipe details, favorites, profile. No **Admin** link; admin routes are denied. |
+| Admin | `admin@chefos-recipes.bg` | `admin12345` | Full user access + **Admin** link; protected admin panel with add/edit/delete recipe actions. |
+
+> Regular users do **not** see the Admin navigation item and cannot access admin routes manually.
+
+---
 
 ---
 
@@ -45,542 +62,441 @@ The app includes product browsing, category filtering, shopping cart functionali
 
 ```mermaid
 flowchart TD
-    A[Visitor opens FreshBox] --> B[Browse product catalog]
-    B --> C[Search and filter products]
-    C --> D[Add products to cart]
-    D --> E[Checkout]
-    E --> F[User authentication]
-    F --> G[Create order in Supabase]
-    G --> H[Order history]
-    G --> I[Admin order management]
-    I --> J[Product and order oversight]
-```
+    A[Visitor opens Chefo's Recipes] --> B[Browse public homepage]
+    B --> C[Open recipe catalog]
+    C --> D[Open recipe details]
+    D --> E{Login?}
+
+    E -->|No| F[Continue as guest]
+    E -->|User login| G[User dashboard features]
+    E -->|Admin login| H[Admin panel]
+
+    G --> I[View favorites and profile]
+    G --> J[Admin link hidden]
+    G --> K[/admin access denied]
+
+    H --> L[Admin dashboard]
+    H --> M[Add recipe]
+    H --> N[Edit recipe]
+    H --> O[Delete recipe]
 
 ---
 
-## 🔑 Sample Credentials
+# 4. Project Description + Key Features
 
-The following accounts **already exist** in the live demo. Just log in — no registration needed.
-
-| Role | Email | Password | What you'll see |
-|---|---|---|---|
-| **User** | `demo@freshbox.bg` | `demo1234` | Каталог, Кошница, Поръчки. **No** "Админ" link; `/admin.html` is denied. |
-| **Admin** | `admin@freshbox.bg` | `admin12345` | Everything above **+** "⚙️ Админ" link in navbar; full admin panel access. |
-
-<details>
-<summary>🔧 (Optional) Assigning admin role manually — only if recreating accounts from scratch</summary>
-
-If you create fresh accounts and need to grant admin access, run in Supabase SQL Editor:
-
-```sql
-INSERT INTO public.user_roles (user_id, role)
-VALUES ('<user-uuid-from-auth.users>', 'admin')
-ON CONFLICT (user_id) DO UPDATE SET role = 'admin';
-```
-
-</details>
+```markdown
+---
 
 ## 📋 Project Description
 
-FreshBox is a multi-page web application that simulates an online grocery store for fresh produce. Users can browse a product catalog, add items to a shopping cart, place orders, and track order history. Administrators can manage products and view all orders through a dedicated admin panel.
+**Chefo’s Recipes** is a recipe catalog for Bulgarian and home-style cooking.
 
-**Key Features:**
-- **Product Catalog**: Browse products with search, category filtering, and quantity stepper controls
-- **Shopping Cart**: Client-side cart with add/remove/update quantity, subtotal calculation, and persistent state via localStorage
-- **Checkout & Orders**: Place orders that create `orders` + `order_items` records in the database with unit price snapshots
-- **Order History**: View past orders with expandable item details in an accordion layout
-- **Authentication**: Register, login, and logout via Supabase Auth with session persistence
-- **Role-Based Access**: Admin guard on both client and server (RLS) sides
-- **Admin Panel**: Protected admin page for product management and order oversight
-- **Responsive UI**: Mobile-friendly design using Bootstrap 5 with a custom design system
+Visitors can browse the public homepage, open the recipe catalog, and view recipe details. Authenticated users get user-only navigation, a personalized header greeting, favorites/profile areas, and logout. Admin users get a protected dashboard and recipe management actions.
 
-**User Roles:**
-- **Guest**: Can view the landing page and the login/register page. Cannot access catalog, cart, orders, or admin.
-- **Logged-in User**: Can browse the catalog, manage a shopping cart, place orders, and view personal order history.
-- **Admin**: Has all user permissions plus access to the admin panel for product CRUD and viewing all orders. Admin role is stored in the `user_roles` table.
+The project is backed by **Neon PostgreSQL** and **Drizzle ORM**. The database package includes schema, migrations, a Neon client, and deterministic seed logic that can generate **10,000 recipes** for scalability and pagination testing.
+
+The repository also includes an **Expo React Native mobile foundation** as part of the multi-platform capstone scope.
+
+---
+
+## 🚀 Key Features
+
+### 🌍 Public Features
+
+- Homepage
+- Recipe catalog
+- Recipe detail pages
+- Category/tag-based browsing foundation
+- Responsive premium food-site UI
+- Bulgarian product interface
+
+### 👤 User Features
+
+- Login/logout
+- Personalized greeting in the header
+- Favorites area
+- Profile area
+- User-only navigation
+- Admin link hidden for non-admin users
+
+### 🛡️ Admin Features
+
+- Admin-only navigation item
+- Protected admin dashboard
+- Add recipe
+- Edit recipe
+- Delete recipe
+- Server-side admin guards for pages, actions, and API mutations
+
+### 🗄️ Database & Backend Features
+
+- Neon PostgreSQL
+- Drizzle ORM
+- Database schema and migrations
+- Database client package
+- Seed script
+- 10,000 recipe dataset generation
+- Paginated recipe API
+- Protected API/admin actions
+
+### 📱 Mobile Foundation
+
+- Expo React Native project
+- Mobile companion structure
+- Local Expo development support
+- Recipe list/details/category/favorites/profile preview states
+
+---
+
+## 🧑‍🍳 User Roles
+
+| Role | Access |
+|---|---|
+| Guest | Can browse public pages and log in/register. |
+| User | Can access catalog, recipe details, favorites and profile. Cannot see or access Admin. |
+| Admin | Has full user access plus protected admin panel and recipe management actions. |
 
 ---
 
 ## 🖥️ Application Screens
 
-FreshBox includes the following main screens:
-
-1. **Home Page**  
-   Landing page with project branding and navigation.
-
-2. **Login / Register**  
-   Authentication flow using Supabase Auth.
-
-3. **Catalog**  
-   Product listing with images, categories, and shopping actions.
-
-4. **Cart**  
-   Selected products, quantity handling, and order preparation.
-
-5. **Orders**  
-   Logged-in users can view their own orders.
-
-6. **Admin Panel**  
-   Restricted area for admin users only.
+| Screen | Purpose |
+|---|---|
+| Home Page | Public landing page with featured recipes and project overview |
+| Catalog | Paginated recipe catalog |
+| Recipe Details | Recipe ingredients, steps, timing and metadata |
+| Favorites | User-only saved recipes area |
+| Profile | User-only profile area |
+| Login | Demo account login |
+| Register | User registration form |
+| Admin Dashboard | Protected admin overview |
+| Add Recipe | Admin-only recipe creation |
+| Edit Recipe | Admin-only recipe editing |
+| About Page | Project/product explanation |
+| Mobile Preview | Expo mobile foundation |
 
 ---
-
-## 📸 Screenshots
-
-### Каталог (Catalog)
-![Catalog](docs/catalog.png)
-
-### Кошница (Cart)
-![Cart](docs/cart.png)
-
-### Моите поръчки (Orders)
-![Orders](docs/orders.png)
-
-### Админ панел (Admin Panel)
-![Admin](docs/admin.png)
-
-### Footer & Contact Section
-![Footer](docs/footer.png)
 
 ## 🧪 Quick Test Guide
 
 Use this flow to review the project quickly:
 
-1. Open the live demo  
-2. Log in with the **demo user**
-3. Open **Catalog**
-4. Add products to the **Cart**
-5. Open **Cart** and place an order
-6. Open **Orders** and verify the created order
-7. Log out
-8. Log in with the **admin account**
-9. Open **Admin Panel**
-10. Verify admin-only access and management functionality
+1. Open the web app.
+2. Browse the public homepage.
+3. Open the recipe catalog.
+4. Open a recipe details page.
+5. Log in as regular user:
 
+```text
+user@chefos-recipes.bg
+user12345
+Verify that:
+Любими and Профил are visible.
+Админ is not visible.
+/admin cannot be accessed manually.
+Log out.
+Log in as admin:
+admin@chefos-recipes.bg
+admin12345
+Verify that:
+Админ is visible.
+Admin dashboard opens.
+Add/edit/delete recipe actions are available.
+Check the paginated API:
+/api/recipes?page=1&pageSize=12
+Start the mobile app locally if needed:
+npm.cmd run start --workspace apps/mobile
+
+
+---
+
+# 7. Architecture section
+
+```markdown
 ---
 
 ## 🏗️ Architecture
 
-FreshBox follows a multi-page client-server architecture with Supabase as the backend:
+Chefo’s Recipes is organized as a monorepo with separate web, mobile, database, and shared packages.
 
-### Frontend
-- **Language**: Vanilla JavaScript (ES6 modules) — no frameworks
-- **UI Library**: Bootstrap 5.3.8
-- **Build Tool**: Vite 7.3.1 (multi-page app with separate HTML entry points)
-- **Module Structure**: Pages, services, UI components, and styles in dedicated folders
-- **Cart**: Client-side localStorage cart with a dedicated service module
+```text
+chefos-recipes-fullstack/
+├── apps/
+│   ├── web/                 # Next.js web app, API routes, Server Actions
+│   └── mobile/              # Expo React Native mobile foundation
+├── packages/
+│   ├── db/                  # Drizzle schema, migrations, Neon client, seed logic
+│   └── shared/              # Shared TypeScript types/utilities
+├── docs/                    # Technical documentation
+├── README.md
+└── package.json
 
-### Backend
-- **Platform**: Supabase (Backend-as-a-Service)
-- **Database**: PostgreSQL
-- **Authentication**: Supabase Auth (email/password)
-- **Storage**: Supabase Storage (product images via `product-images` bucket)
-- **API**: Supabase PostgREST API accessed through the supabase-js client
-- **Security**: Row Level Security (RLS) policies with `is_admin()` helper function
 
-### Deployment
-- **Hosting**: Netlify (static multi-page site)
-- **Build**: Static assets produced by `vite build` (outputs to `dist/`)
+| Path              | Purpose                                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------- |
+| `apps/web`        | Next.js web app, App Router pages, API routes, Server Actions, auth-aware header, protected admin UI |
+| `apps/mobile`     | Expo React Native app foundation for the mobile companion experience                                 |
+| `packages/db`     | Drizzle schema, migrations, Neon database client, seed script, connection utilities                  |
+| `packages/shared` | Shared TypeScript types/utilities package, available for cross-platform code                         |
+| `docs`            | Architecture, API, auth, database, setup, and submission documentation                               |
 
-### Technology Stack
+---
 
-```
-Frontend:
-├── Vanilla JavaScript (ES6+)
-├── Bootstrap 5.3.8
-└── Vite 7.3.1 (dev server & bundler)
 
-Backend:
-├── Supabase
-├── PostgreSQL (database)
-├── Supabase Auth (authentication)
-└── Supabase Storage (product images)
+---
 
-Development:
-├── Node.js & npm
-├── ES6 Modules
-└── dotenv (.env.local for credentials)
+# 8. Technology Stack section
 
-Deployment:
-└── Netlify (static hosting)
-```
+```markdown
+---
 
-## 🗄️ Database Schema Design
+## 🧰 Technology Stack
 
-The database consists of six tables with relationships managed through foreign keys and Row Level Security policies:
+| Area | Technology |
+|---|---|
+| Web App | Next.js, React, TypeScript |
+| Backend | Next.js Route Handlers / Server Actions |
+| Database | Neon PostgreSQL |
+| ORM | Drizzle ORM |
+| Authentication | Demo signed httpOnly cookie session with Server Actions |
+| Mobile | Expo React Native |
+| Styling | Custom responsive UI |
+| Monorepo | npm workspaces |
+| Deployment | Vercel/Netlify planned |
+
+---
+
+---
+
+## 🔌 API Overview
+
+Only existing endpoints from `apps/web/src/app/api` are documented here. Login/logout are implemented through Server Actions, not `/api/auth/*` route files.
+
+| Endpoint | Purpose | Protection |
+|---|---|---|
+| `/api/health` | Health check | Public |
+| `/api/recipes` | Paginated recipe list; admin recipe creation via `POST` | `GET` public, `POST` admin |
+| `/api/recipes/[slug]` | Recipe details; admin update/delete mutations | `GET` public, `PATCH`/`PUT`/`DELETE` admin |
+| `/api/categories` | Categories and counts | Public |
+| `/api/favorites` | User favorites data | User/Admin |
+| `/api/admin/summary` | Admin dashboard summary | Admin |
+
+---
+
+---
+
+## 🔐 Authentication And Authorization
+
+The current app uses a demo login system designed for capstone evaluation.
+
+- Login is handled by a Next.js Server Action.
+- Logout is handled by a Next.js Server Action.
+- Session state is stored in a signed httpOnly cookie.
+- `getCurrentUser()` returns safe user data: name, email, and role.
+- Demo passwords are validated with salted `scrypt` hashes.
+- Password hashes and secrets are not exposed to the client.
+- The header is rendered from the server-verified current user.
+- Guests see public navigation and login only.
+- Regular users see favorites/profile navigation, greeting, and logout.
+- Admins see full user navigation plus the Admin link.
+- Admin pages call server-side admin guards.
+- Admin recipe actions and API mutations check role server-side.
+
+---
+
+---
+
+## 🗃️ Database Schema Design
+
+Main database tables:
+
+- `users`
+- `recipes`
+- `categories`
+- `tags`
+- `recipe_steps`
+- `recipe_tags`
+- `favorites`
 
 ```mermaid
 erDiagram
-    auth_users ||--|| profiles : "has"
-    profiles ||--o{ user_roles : "has"
-    categories ||--o{ products : "contains"
-    profiles ||--o{ orders : "places"
-    orders ||--o{ order_items : "has"
-    products ||--o{ order_items : "referenced in"
+    users ||--o{ recipes : authors
+    users ||--o{ favorites : saves
+    categories ||--o{ recipes : groups
+    recipes ||--o{ recipe_steps : has
+    recipes ||--o{ recipe_tags : tagged
+    tags ||--o{ recipe_tags : includes
+    recipes ||--o{ favorites : saved
 
-    auth_users {
+    users {
         uuid id PK
-        string email
-        timestamp created_at
+        text name
+        text email
+        text password_hash
+        user_role role
     }
 
-    profiles {
-        uuid id PK "FK auth_users.id"
-        text full_name
-        text phone
-        text address
-        timestamp created_at
-    }
-
-    user_roles {
-        bigint id PK
-        uuid user_id FK
-        string role
-        timestamp created_at
+    recipes {
+        uuid id PK
+        text title
+        text slug
+        text description
+        difficulty_level difficulty
+        uuid category_id FK
+        uuid author_id FK
     }
 
     categories {
-        bigint id PK
-        string name
-        text description
-        timestamp created_at
+        uuid id PK
+        text name
+        text slug
     }
 
-    products {
-        bigint id PK
-        bigint category_id FK
-        string name
-        text description
-        numeric price
-        string unit
-        string image_path
-        boolean in_stock
-        timestamp created_at
+    tags {
+        uuid id PK
+        text name
+        text slug
     }
 
-    orders {
-        bigint id PK
+    recipe_steps {
+        uuid id PK
+        uuid recipe_id FK
+        int step_number
+        text instruction
+    }
+
+    recipe_tags {
+        uuid recipe_id FK
+        uuid tag_id FK
+    }
+
+    favorites {
         uuid user_id FK
-        string status
-        numeric total_amount
-        text note
-        timestamp created_at
+        uuid recipe_id FK
     }
 
-    order_items {
-        bigint id PK
-        bigint order_id FK
-        bigint product_id FK
-        int quantity
-        numeric unit_price
-        timestamp created_at
-    }
-```
+---
 
-### Table Descriptions
 
-**`profiles`**: User profile linked to `auth.users`
-- One-to-one relationship via `id` referencing `auth.users(id)`
-- Stores full name, phone, and delivery address
+---
 
-**`user_roles`**: Role assignment for access control
-- Links to `profiles(id)` via `user_id`
-- Role is either `'user'` or `'admin'` (enforced by CHECK constraint)
-- Unique constraint on `(user_id, role)`
+# 12. Scalability + Setup
 
-**`categories`**: Product categories (e.g., Плодове, Зеленчуци, Млечни продукти)
-- Unique name per category
-- Products reference categories via `category_id`
+```markdown
+---
 
-**`products`**: Catalog items belonging to a category
-- Foreign key to `categories(id)` with `ON DELETE SET NULL`
-- Includes price, unit (кг/бр), image path, and stock status
+## 📈 Scalability
 
-**`orders`**: Customer orders placed during checkout
-- Foreign key to `profiles(id)` via `user_id`
-- Status uses a custom `order_status` enum: `'new'`, `'processing'`, `'done'`, `'cancelled'`
-- Stores computed `total_amount`
+- The seed script can generate **10,000 recipes**.
+- Related categories, tags, steps, recipe-tag relations, favorites, and users are generated deterministically.
+- Seed inserts are batched, with a default batch size of 500 rows.
+- `SEED_DRY_RUN=true` can plan the dataset without opening a database connection.
+- The recipe API supports pagination through `page` and `pageSize`.
+- The dataset is suitable for testing catalog performance and paging behavior.
 
-**`order_items`**: Individual line items within an order
-- Foreign key to `orders(id)` with `ON DELETE CASCADE`
-- Foreign key to `products(id)` with `ON DELETE SET NULL`
-- Stores `unit_price` as a snapshot at time of purchase
+---
 
-### Relationships
+## 🚀 Local Development Setup
 
-| From | To | Relation | Key |
-|---|---|---|---|
-| `profiles` | `auth.users` | one-to-one | `profiles.id` → `auth.users.id` |
-| `user_roles` | `profiles` | many-to-one | `user_roles.user_id` → `profiles.id` |
-| `products` | `categories` | many-to-one | `products.category_id` → `categories.id` |
-| `orders` | `profiles` | many-to-one | `orders.user_id` → `profiles.id` |
-| `order_items` | `orders` | many-to-one | `order_items.order_id` → `orders.id` |
-| `order_items` | `products` | many-to-one | `order_items.product_id` → `products.id` |
-
-### Security
-
-All tables implement Row Level Security (RLS) with policies ensuring:
-- Users can only read/update their own profile
-- Users can only view and create their own orders and order items
-- Categories and products are publicly readable
-- Only admins can insert/update/delete products and categories
-- The `is_admin()` helper function (SECURITY DEFINER) checks `user_roles` for the current user
-
-### Database Schema Diagram
-
-```mermaid
-erDiagram
-    auth_users ||--|| profiles : "1:1"
-    profiles ||--o{ user_roles : "1:N"
-    categories ||--o{ products : "1:N"
-    profiles ||--o{ orders : "1:N"
-    orders ||--o{ order_items : "1:N"
-    products ||--o{ order_items : "1:N"
-```
-
-## 🚀 Local Development Setup Guide
-
-### Prerequisites
-- **Node.js**: Version 18 or higher
-- **npm**: Version 9 or higher
-- **Supabase Account**: Create a free account at [supabase.com](https://supabase.com)
-- **Git**: For version control
-
-### Step-by-Step Setup
-
-#### 1. Clone the Repository
 ```bash
-git clone https://github.com/s-badev/FreshBox.git
-cd FreshBox
-```
-
-#### 2. Install Dependencies
-```bash
+git clone https://github.com/s-badev/chefos-recipes-fullstack.git
+cd chefos-recipes-fullstack
 npm install
-```
 
-#### 3. Set Up Supabase Project
+---
 
-**Create a new Supabase project:**
-1. Go to [supabase.com](https://supabase.com) and sign in
-2. Click "New Project"
-3. Fill in project details and wait for setup to complete
+## 🪟 Windows Commands
+npm.cmd run dev --workspace apps/web
+npm.cmd run build --workspace apps/web
+npm.cmd run seed --workspace @chefos/db
+npm.cmd run start --workspace apps/mobile
 
-**Get your credentials:**
-1. Go to Project Settings → API
-2. Copy the Project URL (e.g., `https://xxxxx.supabase.co`)
-3. Copy the `anon/public` key
+## 🐧 macOS/Linux Commands
+npm run dev --workspace apps/web
+npm run build --workspace apps/web
+npm run seed --workspace @chefos/db
+npm run start --workspace apps/mobile
 
-#### 4. Configure Environment Variables
 
-Create a `.env.local` file in the project root:
+---
 
-```bash
-VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-public-key-here
-```
+# 13. Deployment + Status + Submission
 
-A template is provided in `.env.example`.
+```markdown
+---
 
-#### 5. Apply Database Migrations
+## 🌍 Deployment
 
-Run migrations **in order** using the Supabase SQL Editor:
-
-1. Open your Supabase project dashboard
-2. Go to **SQL Editor**
-3. Run each migration file in sequence:
-   - `supabase/migrations/001_init_schema.sql`
-   - `supabase/migrations/002_rls_policies.sql`
-   - `supabase/migrations/003_roles_fix.sql`
-   - `supabase/migrations/004_storage_product_images.sql`
-
-> ⚠️ **Important**: Apply migrations in the exact order listed above. Never edit an already-applied migration — create a new one instead.
-
-#### 6. (Optional) Seed Sample Data
-
-Load sample categories and products:
-
-1. Open Supabase **SQL Editor**
-2. Run the seed file:
-   - `supabase/seeds/002_seed_catalog.sql`
-
-This inserts 8 categories and 24 products (3 per category) with Bulgarian names and descriptions.
-
-#### 7. Start Development Server
-```bash
-npm run dev
-```
-
-The app will be available at `http://localhost:5173`
-
-### Development Workflow
-
-**Available Commands:**
-- `npm run dev` — Start development server (hot reload enabled)
-- `npm run build` — Build for production (outputs to `dist/`)
-- `npm run preview` — Preview production build locally
-
-**Development Tips:**
-- The dev server supports hot module replacement (HMR)
-- Check browser console for errors and logs
-- Use browser DevTools Network tab to debug Supabase API calls
-- Supabase dashboard provides real-time database monitoring
-
-## 📂 Database Migrations
-
-All migration files are in `supabase/migrations/`. Apply them in order:
-
-| # | File | Description |
-|---|---|---|
-| 1 | `001_init_schema.sql` | Core tables: `profiles`, `user_roles`, `categories`, `products`, `orders`, `order_items`; `order_status` enum; indexes |
-| 2 | `002_rls_policies.sql` | Enable RLS on all tables; `is_admin()` helper function; per-table access policies |
-| 3 | `003_roles_fix.sql` | Add unique index on `user_roles(user_id)`; fix `is_admin()` function |
-| 4 | `004_storage_product_images.sql` | Create Supabase Storage bucket `product-images` for product image uploads |
-
-> 📸 **Storage**: Product images are stored in the Supabase Storage bucket **`product-images`**. The `products.image_path` column holds the relative path within that bucket.
-
-**Seed files** (in `supabase/seeds/`):
-
-| File | Description |
+| Target | Status |
 |---|---|
-| `002_seed_catalog.sql` | 8 categories + 24 products with Bulgarian names, safe to re-run (`ON CONFLICT DO NOTHING`) |
+| Web deployment | Coming soon |
+| Expo web/mobile preview | Coming soon |
+| Database | Neon PostgreSQL |
 
-## 📁 Key Folders and Files
+Production deployment requires:
 
-### Project Structure Overview
+- `DATABASE_URL`
+- `AUTH_SESSION_SECRET`
+- `NEXT_PUBLIC_APP_URL`
 
-```
-FreshBox/
-├── src/                            # Source code
-│   ├── base.js                     # Shared imports (Bootstrap CSS + JS + app.css)
-│   ├── pages/                      # Per-page entry points
-│   │   ├── landing.js              # Landing / hero page
-│   │   ├── login.js                # Login & registration
-│   │   ├── catalog.js              # Product catalog with search & filter
-│   │   ├── cart.js                 # Shopping cart with qty controls
-│   │   ├── orders.js               # Order history accordion
-│   │   └── admin.js                # Admin panel (protected)
-│   ├── services/                   # Business logic & Supabase calls
-│   │   ├── supabaseClient.js       # Initialized Supabase client
-│   │   ├── authService.js          # Auth helpers (login, register, session)
-│   │   ├── cartService.js          # localStorage cart (add, remove, update, totals)
-│   │   ├── catalogService.js       # Fetch products & categories
-│   │   ├── orderService.js         # Create orders from cart
-│   │   ├── roleService.js          # Admin role check
-│   │   └── adminService.js         # Admin CRUD (products, categories, orders, storage)
-│   ├── ui/                         # Reusable UI modules
-│   │   └── components/
-│   │       ├── navbar.js           # Shared navbar with active page & cart badge
-│   │       ├── footer.js           # Global footer component
-│   │       └── productQuickView.js # Product quick-view modal
-│   └── styles/
-│       └── app.css                 # Custom design system & global styles
-├── supabase/                       # Database & backend
-│   ├── migrations/                 # SQL migration files (versioned, ordered)
-│   │   ├── 001_init_schema.sql
-│   │   ├── 002_rls_policies.sql
-│   │   ├── 003_roles_fix.sql
-│   │   └── 004_storage_product_images.sql
-│   └── seeds/                      # Sample data scripts
-│       └── 002_seed_catalog.sql
-├── public/                         # Static assets
-│   └── vite.svg
-├── index.html                      # Landing page entry
-├── login.html                      # Login page entry
-├── catalog.html                    # Catalog page entry
-├── cart.html                       # Cart page entry
-├── orders.html                     # Orders page entry
-├── admin.html                      # Admin page entry
-├── package.json                    # npm dependencies & scripts
-├── .env.example                    # Environment variable template
-├── .env.local                      # Local credentials (not in Git)
-└── README.md                       # This file
-```
+---
 
-### File Descriptions
+## ✅ Project Status
 
-#### Root HTML Files
-Each HTML page is a separate Vite entry point with its own `<script type="module">`:
-- **`index.html`** → `src/pages/landing.js`
-- **`login.html`** → `src/pages/login.js`
-- **`catalog.html`** → `src/pages/catalog.js`
-- **`cart.html`** → `src/pages/cart.js`
-- **`orders.html`** → `src/pages/orders.js`
-- **`admin.html`** → `src/pages/admin.js`
+- [x] Web app foundation
+- [x] Recipe catalog
+- [x] Recipe detail pages
+- [x] Neon PostgreSQL integration
+- [x] Drizzle schema and migrations
+- [x] 10,000 recipe seed
+- [x] Paginated API
+- [x] Demo authentication
+- [x] Role-based navigation
+- [x] Admin route protection
+- [x] Admin add/edit/delete actions
+- [x] Expo mobile foundation
+- [ ] Production deployment
+- [ ] Final mobile polish
+- [ ] Final screenshots
 
-#### Pages (`src/pages/`)
-- **`landing.js`**: Hero section with call-to-action
-- **`login.js`**: Login and registration forms using Supabase Auth
-- **`catalog.js`**: Product grid with category filter, search bar, quantity stepper, and add-to-cart
-- **`cart.js`**: Cart items with quantity controls, sidebar summary, checkout, and clear cart
-- **`orders.js`**: Order history with Bootstrap accordion showing line items per order
-- **`admin.js`**: Admin-protected panel with role guard
+---
 
-#### Services (`src/services/`)
-- **`supabaseClient.js`**: Exports configured `supabase` instance using env vars
-- **`authService.js`**: `login()`, `register()`, `logout()`, `getSession()`
-- **`cartService.js`**: `getCart()`, `addToCart()`, `updateQty()`, `removeItem()`, `clearCart()`, `getTotals()`
-- **`catalogService.js`**: `fetchProducts()`, `fetchCategories()`, `getProductImageUrl()`
-- **`orderService.js`**: `createOrderFromCart()`, `fetchMyOrders()`
-- **`roleService.js`**: `isAdmin()` check via Supabase RPC
-- **`adminService.js`**: Admin CRUD operations for products, categories, orders, and image storage
+## 🧾 Submission Information
 
-#### Components (`src/ui/components/`)
-- **`navbar.js`**: Shared navigation bar with active page highlighting, auth-aware links, admin link visibility, and live cart item count badge
-- **`footer.js`**: Global footer with support strip, app banner, link columns, social icons, and payment badges
-- **`productQuickView.js`**: Quick-view modal for product details with similar products and add-to-cart
-
-#### Styles (`src/styles/`)
-- **`app.css`**: Complete custom design system — CSS variables, typography, navbar, buttons, cards, catalog grid, cart layout, order accordion, toasts, responsive overrides, print styles
-
-#### Shared (`src/base.js`)
-- Imports Bootstrap CSS, Bootstrap JS bundle, and `app.css` — included by every page
-
-## 🌐 Deployment (Netlify)
-
-### Live URL
-
-**[https://freshbox-bg.netlify.app](https://freshbox-bg.netlify.app)**
-
-### Environment Variables
-
-Set these in **Netlify → Site Settings → Environment Variables → Add variable**:
-
-| Variable | Description | Example |
-|---|---|---|
-| `VITE_SUPABASE_URL` | Supabase Project URL | `https://xxxx.supabase.co` |
-| `VITE_SUPABASE_ANON_KEY` | Supabase publishable key (anon/public) | `sb_publishable_...` |
-
-> These are build-time variables. After adding or changing them, **trigger a new deploy** for changes to take effect.
-
-### Build Settings
-
-| Setting | Value |
+| Field | Value |
 |---|---|
-| Build command | `npm run build` |
-| Publish directory | `dist` |
-| Node version | 18+ |
+| Author | Stefan Badev |
+| Email | stefan.badev@yahoo.com |
+| GitHub Repo | https://github.com/s-badev/chefos-recipes-fullstack |
+| Web Project Live URL | Coming soon |
+| Expo Project Live URL | Coming soon |
+| Credentials for testing | User/Admin accounts listed above |
 
-## 🛠️ Troubleshooting
+---
 
-| Issue | Solution |
-|---|---|
-| **Product image not updating after re-upload with same filename** | CDN / browser cache. Use hard refresh (`Ctrl+Shift+R`) or upload with a new filename and update the product's `image_path`. |
-| **"Админ" link missing in navbar** | The logged-in user doesn't have an `admin` role in `user_roles`. See the optional SQL snippet in the Sample Credentials section above. |
-| **White flash (FOUC) between pages** | Already mitigated with inline critical CSS in all HTML `<head>` tags. If still visible, ensure the build is up to date (`npm run build`). |
+## ⚠️ Known Limitations
+
+- Live deployment URLs will be added before final submission.
+- Mobile app is currently a foundation/preview and not a fully polished production app.
+- Some features are implemented for capstone evaluation scope rather than full production SaaS readiness.
+- Demo authentication is designed for reviewer testing; production auth would need a complete account lifecycle and hardened secret management.
+
+---
 
 ## 🎯 Conclusion
 
-FreshBox is a complete mini e-commerce web application that demonstrates practical use of modern front-end development together with backend services through Supabase.
+Chefo’s Recipes demonstrates a full-stack, multi-platform recipe catalog built with modern web, database, and mobile technologies.
 
 The project includes:
 
-- authentication
-- role-based access control
-- product catalog
-- shopping cart
-- order flow
-- admin functionality
-- file storage
-- deployment
-- structured documentation
+- full-stack web application
+- database-backed recipe catalog
+- role-based authentication
+- protected admin functionality
+- paginated API
+- large seeded dataset
+- mobile foundation
+- structured technical documentation
+
+Created by **Stefan Badev** as part of a SoftUni full-stack / AI-assisted development capstone project.
+
