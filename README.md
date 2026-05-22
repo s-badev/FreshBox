@@ -33,6 +33,9 @@ If you create fresh accounts and need to grant admin access, run in Supabase SQL
 INSERT INTO public.user_roles (user_id, role)
 VALUES ('<user-uuid-from-auth.users>', 'admin')
 ON CONFLICT (user_id) DO UPDATE SET role = 'admin';
+```
+
+</details>
 
 ---
 
