@@ -112,7 +112,6 @@ Deployment:
 
 ## ✅ Секция 3 — Database Schema Design
 
-```markdown
 ## 🗄️ Database Schema Design
 
 The database consists of six tables with relationships managed through foreign keys and Row Level Security policies:
