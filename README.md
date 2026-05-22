@@ -62,26 +62,9 @@ FreshBox is a multi-page web application that simulates an online grocery store 
 
 ---
 
-## ✅ Секция 2 — Screenshots и Architecture
+
 
 ```markdown
-## 📸 Screenshots
-
-### Каталог (Catalog)
-![Catalog](docs/catalog.png)
-
-### Кошница (Cart)
-![Cart](docs/cart.png)
-
-### Моите поръчки (Orders)
-![Orders](docs/orders.png)
-
-### Админ панел (Admin Panel)
-![Admin](docs/admin.png)
-
-### Footer & Contact Section
-![Footer](docs/footer.png)
-
 ## 🏗️ Architecture
 
 FreshBox follows a multi-page client-server architecture with Supabase as the backend:
@@ -203,7 +186,7 @@ erDiagram
         numeric unit_price
         timestamp created_at
     }
-
+```
 ---
 
 ### Table Descriptions
