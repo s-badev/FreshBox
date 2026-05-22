@@ -62,9 +62,6 @@ FreshBox is a multi-page web application that simulates an online grocery store 
 
 ---
 
-
-
-```markdown
 ## 🏗️ Architecture
 
 FreshBox follows a multi-page client-server architecture with Supabase as the backend:
