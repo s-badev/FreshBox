@@ -2,18 +2,22 @@
 
 A mini e-commerce platform for fresh produce delivery, built with Vanilla JavaScript, Bootstrap, and Supabase. FreshBox provides catalog browsing, shopping cart, order management, and an admin panel.
 
+---
+
 ## 🌐 Live Demo
 
 **[https://freshbox-bg.netlify.app](https://freshbox-bg.netlify.app)**
 
-Note: The Live Demo may be temporarily paused due to Netlify free-tier usage limits.
-The full source code, screenshots and functionality can be reviewed in this repository.
+> Note: The Live Demo may be temporarily paused due to Netlify free-tier usage limits.  
+> The full source code, screenshots, and functionality can still be reviewed in this repository.
 
 If the demo is paused, the project can still be fully reviewed through:
+
 - the source code
 - the screenshots
 - the architecture documentation in this repository
 
+---
 
 ## 🔑 Sample Credentials
 
@@ -25,9 +29,9 @@ The following accounts **already exist** in the live demo. Just log in — no re
 | **Admin** | `admin@freshbox.bg` | `admin12345` | Everything above **+** "⚙️ Админ" link in navbar; full admin panel access. |
 
 <details>
-<summary>🔧 (Optional) Assigning admin role manually — only if recreating accounts from scratch</summary>
+<summary>🔧 Optional: Assigning admin role manually — only if recreating accounts from scratch</summary>
 
-If you create fresh accounts and need to grant admin access, run in Supabase SQL Editor:
+If you create fresh accounts and need to grant admin access, run this in Supabase SQL Editor:
 
 ```sql
 INSERT INTO public.user_roles (user_id, role)
@@ -47,7 +51,7 @@ FreshBox is a multi-page web application that simulates an online grocery store 
 
 - **Product Catalog**: Browse products with search, category filtering, and quantity stepper controls.
 - **Shopping Cart**: Client-side cart with add/remove/update quantity, subtotal calculation, and persistent state via `localStorage`.
-- **Checkout & Orders**: Place orders that create `orders` + `order_items` records in the database with unit price snapshots.
+- **Checkout & Orders**: Place orders that create `orders` and `order_items` records in the database with unit price snapshots.
 - **Order History**: View past orders with expandable item details in an accordion layout.
 - **Authentication**: Register, login, and logout via Supabase Auth with session persistence.
 - **Role-Based Access**: Admin guard on both client and server/RLS sides.
@@ -62,28 +66,55 @@ FreshBox is a multi-page web application that simulates an online grocery store 
 
 ---
 
+## 📸 Screenshots
+
+### Каталог (Catalog)
+
+![Catalog](docs/catalog.png)
+
+### Кошница (Cart)
+
+![Cart](docs/cart.png)
+
+### Моите поръчки (Orders)
+
+![Orders](docs/orders.png)
+
+### Админ панел (Admin Panel)
+
+![Admin](docs/admin.png)
+
+### Footer & Contact Section
+
+![Footer](docs/footer.png)
+
+---
+
 ## 🏗️ Architecture
 
-FreshBox follows a multi-page client-server architecture with Supabase as the backend:
+FreshBox follows a multi-page client-server architecture with Supabase as the backend.
 
 ### Frontend
+
 - **Language**: Vanilla JavaScript (ES6 modules) — no frameworks
 - **UI Library**: Bootstrap 5.3.8
-- **Build Tool**: Vite 7.3.1 (multi-page app with separate HTML entry points)
+- **Build Tool**: Vite 7.3.1 — multi-page app with separate HTML entry points
 - **Module Structure**: Pages, services, UI components, and styles in dedicated folders
-- **Cart**: Client-side localStorage cart with a dedicated service module
+- **Cart**: Client-side `localStorage` cart with a dedicated service module
 
 ### Backend
-- **Platform**: Supabase (Backend-as-a-Service)
+
+- **Platform**: Supabase — Backend-as-a-Service
 - **Database**: PostgreSQL
-- **Authentication**: Supabase Auth (email/password)
-- **Storage**: Supabase Storage (product images via `product-images` bucket)
-- **API**: Supabase PostgREST API accessed through the supabase-js client
-- **Security**: Row Level Security (RLS) policies with `is_admin()` helper function
+- **Authentication**: Supabase Auth — email/password
+- **Storage**: Supabase Storage — product images via `product-images` bucket
+- **API**: Supabase PostgREST API accessed through the `supabase-js` client
+- **Security**: Row Level Security policies with `is_admin()` helper function
 
 ### Deployment
-- **Hosting**: Netlify (static multi-page site)
-- **Build**: Static assets produced by `vite build` (outputs to `dist/`)
+
+- **Hosting**: Netlify — static multi-page site
+- **Build**: Static assets produced by `vite build`, outputting to `dist/`
 
 ### Technology Stack
 
@@ -106,15 +137,13 @@ Development:
 
 Deployment:
 └── Netlify (static hosting)
-
+```
 
 ---
 
-## ✅ Секция 3 — Database Schema Design
-
 ## 🗄️ Database Schema Design
 
-The database consists of six tables with relationships managed through foreign keys and Row Level Security policies:
+The database consists of six tables with relationships managed through foreign keys and Row Level Security policies.
 
 ```mermaid
 erDiagram
@@ -183,7 +212,6 @@ erDiagram
         timestamp created_at
     }
 ```
----
 
 ### Table Descriptions
 
@@ -273,15 +301,10 @@ erDiagram
 
 ---
 
-
----
-
-## ✅ Секция 4 — Local Development Setup
-
-```markdown
 ## 🚀 Local Development Setup Guide
 
 ### Prerequisites
+
 - **Node.js**: Version 18 or higher
 - **npm**: Version 9 or higher
 - **Supabase Account**: Create a free account at [supabase.com](https://supabase.com)
@@ -294,8 +317,7 @@ erDiagram
 ```bash
 git clone https://github.com/s-badev/FreshBox.git
 cd FreshBox
-
----
+```
 
 #### 2. Install Dependencies
 
@@ -396,12 +418,6 @@ http://localhost:5173
 
 ---
 
-
----
-
-## ✅ Секция 5 — Database Migrations
-
-```markdown
 ## 📂 Database Migrations
 
 All migration files are in `supabase/migrations/`. Apply them in order:
@@ -413,9 +429,9 @@ All migration files are in `supabase/migrations/`. Apply them in order:
 | 3 | `003_roles_fix.sql` | Add unique index on `user_roles(user_id)`; fix `is_admin()` function |
 | 4 | `004_storage_product_images.sql` | Create Supabase Storage bucket `product-images` for product image uploads |
 
-> 📸 **Storage**: Product images are stored in the Supabase Storage bucket **`product-images`**. The `products.image_path` column holds the relative path within that bucket.
+> 📸 **Storage:** Product images are stored in the Supabase Storage bucket **`product-images`**. The `products.image_path` column holds the relative path within that bucket.
 
-**Seed files** are in `supabase/seeds/`:
+### Seed Files
 
 | File | Description |
 |---|---|
@@ -473,8 +489,7 @@ FreshBox/
 ├── .env.example                    # Environment variable template
 ├── .env.local                      # Local credentials, not in Git
 └── README.md                       # Project documentation
-
----
+```
 
 ### File Descriptions
 
@@ -546,12 +561,6 @@ It is included by every page.
 
 ---
 
-
----
-
-## ✅ Секция 7 — Deployment и Troubleshooting
-
-```markdown
 ## 🌐 Deployment — Netlify
 
 ### Live URL
@@ -577,14 +586,21 @@ Set these in **Netlify → Site Settings → Environment Variables → Add varia
 | Publish directory | `dist` |
 | Node version | 18+ |
 
+---
+
 ## ❓ Troubleshooting
 
 | Issue | Solution |
 |---|---|
-| **Product image not updating after re-upload with same filename** | CDN / browser cache. Use hard refresh with `Ctrl+Shift+R` or upload with a new filename and update the product's `image_path`. |
+| **Product image not updating after re-upload with same filename** | CDN/browser cache. Use hard refresh with `Ctrl+Shift+R` or upload with a new filename and update the product's `image_path`. |
 | **"Админ" link missing in navbar** | The logged-in user doesn't have an `admin` role in `user_roles`. See the optional SQL snippet in the Sample Credentials section above. |
 | **White flash / FOUC between pages** | Already mitigated with inline critical CSS in all HTML `<head>` tags. If still visible, ensure the build is up to date with `npm run build`. |
 
 ---
 
+## 👤 Author
 
+**Stefan Badev**
+
+- GitHub: [s-badev](https://github.com/s-badev)
+- Live Demo: [freshbox-bg.netlify.app](https://freshbox-bg.netlify.app)
