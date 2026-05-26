@@ -1,8 +1,32 @@
-# FreshBox
+# 🥬 FreshBox — Fresh Produce E-Commerce Platform
 
-A mini e-commerce platform for fresh produce delivery, built with Vanilla JavaScript, Bootstrap, and Supabase. FreshBox provides catalog browsing, shopping cart, order management, and an admin panel.
+<p>
+  <a href="https://freshbox-bg.netlify.app">
+    <img src="https://img.shields.io/badge/Live%20Demo-Open%20App-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Live Demo" />
+  </a>
+</p>
 
----
+<p>
+  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/HTML5-Multi--Page-E34F26?logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-Custom%20UI-1572B6?logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white" alt="Bootstrap" />
+  <img src="https://img.shields.io/badge/Vite-Build%20Tool-646CFF?logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Supabase-Backend-3ECF8E?logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Auth-Supabase%20Auth-3ECF8E?logo=supabase&logoColor=white" alt="Supabase Auth" />
+  <img src="https://img.shields.io/badge/RLS-Enabled-darkgreen" alt="RLS Enabled" />
+  <img src="https://img.shields.io/badge/localStorage-Cart-orange" alt="localStorage Cart" />
+  <img src="https://img.shields.io/badge/Netlify-Deployed-00C7B7?logo=netlify&logoColor=white" alt="Netlify" />
+  <img src="https://img.shields.io/badge/Status-Portfolio%20Project-brightgreen" alt="Portfolio Project" />
+</p>
+
+**FreshBox** is a multi-page e-commerce platform for fresh produce delivery, built with **Vanilla JavaScript**, **Bootstrap**, **Vite** and **Supabase**.
+
+The app includes product catalog browsing, category filtering, a persistent shopping cart, checkout flow, order history, Supabase authentication, role-based admin access, product management and database-backed orders.
+
+It is designed as a practical portfolio project that demonstrates a complete front-end application connected to a real backend service, authentication layer and protected admin workflow.
+
 
 ## 🌐 Live Demo
 
