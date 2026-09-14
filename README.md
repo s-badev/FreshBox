@@ -32,15 +32,6 @@ It is designed as a practical portfolio project that demonstrates a complete fro
 
 **[https://freshbox-bg.netlify.app](https://freshbox-bg.netlify.app)**
 
-> Note: The Live Demo may be temporarily paused due to Netlify free-tier usage limits.  
-> The full source code, screenshots, and functionality can still be reviewed in this repository.
-
-If the demo is paused, the project can still be fully reviewed through:
-
-- the source code
-- the screenshots
-- the architecture documentation in this repository
-
 ---
 
 ## 🔑 Sample Credentials
